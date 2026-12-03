@@ -1,7 +1,7 @@
 # Copyright The OpenTelemetry Authors
 # SPDX-License-Identifier: Apache-2.0
 
-load("@rules_cc//cc:cc_test.bzl", "cc_test")
+load("//bazel:otel_cc.bzl", "otel_cc_test_combo")
 load(":semconv_headers_test.bzl", "semconv_headers_test_src")
 
 semconv_headers_test_src(
@@ -11,7 +11,7 @@ semconv_headers_test_src(
     test_name = "StableHeadersCompile",
 )
 
-cc_test(
+otel_cc_test_combo(
     name = "semconv_stable_headers_test",
     srcs = [":semconv_stable_headers_test.cc"],
     tags = [
@@ -21,7 +21,7 @@ cc_test(
     ],
     deps = [
         "//api",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
 
@@ -32,7 +32,7 @@ semconv_headers_test_src(
     test_name = "IncubatingHeadersCompile",
 )
 
-cc_test(
+otel_cc_test_combo(
     name = "semconv_incubating_headers_test",
     srcs = [":semconv_incubating_headers_test.cc"],
     tags = [
@@ -42,6 +42,6 @@ cc_test(
     ],
     deps = [
         "//api",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
