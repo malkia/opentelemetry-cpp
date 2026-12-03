@@ -91,11 +91,6 @@ otel_cc_benchmark(
     ]),
 )
 
-filegroup(
-    name = "header_files",
-    srcs = glob(["include/**/*.h"]),
-)
-
 otel_cc_library(
     name = "headers",
     hdrs = [":header_files"],
@@ -106,24 +101,24 @@ otel_cc_library(
     ],
 )
 
-cc_test(
+otel_cc_test_combo(
     name = "etw_tracer_tld_test",
     srcs = ["test/etw_tracer_tld_test.cc"],
     tags = [
         "etw",
         "test",
     ],
-    target_compatible_with = select({
-        "@platforms//os:windows": [],
-        "//conditions:default": ["@platforms//:incompatible"],
-    }),
+    # target_compatible_with = select({
+    #     "@platforms//os:windows": [],
+    #     "//conditions:default": ["@platforms//:incompatible"],
+    # }),
     deps = [
         ":etw_exporter",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
 
-cc_test(
+otel_cc_test_combo(
     name = "etw_tracer_tld_end_time_test",
     srcs = ["test/etw_tracer_tld_test.cc"],
     local_defines = ['ETW_FIELD_ENDTTIME=\\"EndTime\\"'],
@@ -131,17 +126,17 @@ cc_test(
         "etw",
         "test",
     ],
-    target_compatible_with = select({
-        "@platforms//os:windows": [],
-        "//conditions:default": ["@platforms//:incompatible"],
-    }),
+    # target_compatible_with = select({
+    #     "@platforms//os:windows": [],
+    #     "//conditions:default": ["@platforms//:incompatible"],
+    # }),
     deps = [
         ":etw_exporter",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
 
-cc_test(
+otel_cc_test_combo(
     name = "etw_tracer_tld_custom_fields_test",
     srcs = [
         "test/custom_etw_fields.h",
@@ -153,17 +148,17 @@ cc_test(
         "etw",
         "test",
     ],
-    target_compatible_with = select({
-        "@platforms//os:windows": [],
-        "//conditions:default": ["@platforms//:incompatible"],
-    }),
+    # target_compatible_with = select({
+    #     "@platforms//os:windows": [],
+    #     "//conditions:default": ["@platforms//:incompatible"],
+    # }),
     deps = [
         ":etw_exporter",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
 
-cc_test(
+otel_cc_test_combo(
     name = "etw_tracer_msgpack_test",
     srcs = ["test/etw_tracer_msgpack_test.cc"],
     local_defines = [
@@ -174,13 +169,18 @@ cc_test(
         "etw",
         "test",
     ],
-    target_compatible_with = select({
-        "@platforms//os:windows": [],
-        "//conditions:default": ["@platforms//:incompatible"],
-    }),
+    # target_compatible_with = select({
+    #     "@platforms//os:windows": [],
+    #     "//conditions:default": ["@platforms//:incompatible"],
+    # }),
     deps = [
         ":etw_exporter",
-        "@com_google_googletest//:gtest_main",
-        "@github_nlohmann_json//:json",
+        "@googletest//:gtest_main",
+        "@nlohmann_json//:json",
     ],
+)
+
+filegroup(
+    name = "header_files",
+    srcs = glob(["include/**/*.h"]),
 )

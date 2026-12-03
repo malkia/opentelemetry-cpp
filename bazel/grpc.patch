@@ -24,3 +24,24 @@ index 3f662906d4..6aa32277f6 100644
  load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
  load("@rules_cc//cc:cc_library.bzl", "cc_library")
  load("@rules_cc//cc:cc_test.bzl", "cc_test")
+diff --git a/include/grpcpp/impl/sync.h b/include/grpcpp/impl/sync.h
+--- a/include/grpcpp/impl/sync.h
++++ b/include/grpcpp/impl/sync.h
+@@ -80,6 +80,8 @@ class ABSL_LOCKABLE Mutex {
+ class ABSL_SCOPED_LOCKABLE MutexLock {
+  public:
++  explicit MutexLock(Mutex& mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu)
++      : MutexLock(&mu) {}
+   explicit MutexLock(Mutex* mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu) : mu_(mu) {
+     mu_->Lock();
+   }
+   ~MutexLock() ABSL_UNLOCK_FUNCTION() { mu_->Unlock(); }
+@@ -94,6 +96,8 @@ class ABSL_SCOPED_LOCKABLE MutexLock {
+ class ABSL_SCOPED_LOCKABLE ReleasableMutexLock {
+  public:
++  explicit ReleasableMutexLock(Mutex& mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu)
++      : ReleasableMutexLock(&mu) {}
+   explicit ReleasableMutexLock(Mutex* mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu)
+       : mu_(mu) {
+     mu_->Lock();
+   }
