@@ -30,3 +30,15 @@ otel_cc_library(
     hdrs = [":header_files"],
     strip_include_prefix = "include",
 )
+
+filegroup(
+    name = "semconv_stable_headers",
+    srcs = glob(["include/opentelemetry/semconv/*.h"]),
+    visibility = ["//api/test/semconv:__pkg__"],
+)
+
+filegroup(
+    name = "semconv_incubating_headers",
+    srcs = glob(["include/opentelemetry/semconv/incubating/*.h"]),
+    visibility = ["//api/test/semconv:__pkg__"],
+)
