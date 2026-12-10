@@ -504,5 +504,20 @@ public:
 };
 #endif
 
+#if OPENTELEMETRY_DLL == 1
+// Exporting the concrete SDK instruments also exports their template bases on Windows.
+// Import those same specializations even in translation units that only include the API.
+extern template class OPENTELEMETRY_EXPORT_TYPE Counter<uint64_t>;
+extern template class OPENTELEMETRY_EXPORT_TYPE Counter<double>;
+extern template class OPENTELEMETRY_EXPORT_TYPE Histogram<uint64_t>;
+extern template class OPENTELEMETRY_EXPORT_TYPE Histogram<double>;
+extern template class OPENTELEMETRY_EXPORT_TYPE UpDownCounter<int64_t>;
+extern template class OPENTELEMETRY_EXPORT_TYPE UpDownCounter<double>;
+#  if OPENTELEMETRY_ABI_VERSION_NO >= 2
+extern template class OPENTELEMETRY_EXPORT_TYPE Gauge<int64_t>;
+extern template class OPENTELEMETRY_EXPORT_TYPE Gauge<double>;
+#  endif
+#endif
+
 }  // namespace metrics
 OPENTELEMETRY_END_NAMESPACE

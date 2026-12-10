@@ -561,7 +561,7 @@ point.
 #ifdef OPENTELEMETRY_HAVE_METRICS_BOUND_INSTRUMENTS_PREVIEW
 #error OPENTELEMETRY_HAVE_METRICS_BOUND_INSTRUMENTS_PREVIEW must be defined only in this file: opentelemetry/common/macros.h
 #endif
-#undef OPENTELEMETRY_HAVE_METRICS_BOUND_INSTRUMENTS_PREVIEW
+#define OPENTELEMETRY_HAVE_METRICS_BOUND_INSTRUMENTS_PREVIEW 1
 
 #ifdef ENABLE_METRICS_EXEMPLAR_PREVIEW
 #error ENABLE_METRICS_EXEMPLAR_PREVIEW must be defined only in this file: opentelemetry/common/macros.h
@@ -642,8 +642,6 @@ point.
 #     if OPENTELEMETRY_DLL==1
 #        define OPENTELEMETRY_EXPORT __declspec(dllimport)
 #     elif OPENTELEMETRY_DLL==-1 // Only used during build
-#        undef OPENTELEMETRY_DLL
-#        define OPENTELEMETRY_DLL 1 // this is for the detect_mismatch down below
 #        define OPENTELEMETRY_EXPORT __declspec(dllexport)
 #     else
 #        error OPENTELEMETRY_DLL: OPENTELEMETRY_DLL must be 1 before including opentelemetry header files
@@ -670,8 +668,14 @@ point.
 #if defined(_MSC_VER)
 #define OPENTELEMETRY_STRX(x) #x
 #define OPENTELEMETRY_STR(x) OPENTELEMETRY_STRX(x)
+// DLL producers and consumers share the same ABI tag, but have opposite import/export roles.
+#if OPENTELEMETRY_DLL != 0
+#  define OPENTELEMETRY_DLL_DETECT_MISMATCH_TAG "1"
+#else
+#  define OPENTELEMETRY_DLL_DETECT_MISMATCH_TAG "0"
+#endif
 #pragma detect_mismatch("otel_sdk_detect_mismatch", \
-  "+dll:" OPENTELEMETRY_STR(OPENTELEMETRY_DLL) \
+  "+dll:" OPENTELEMETRY_DLL_DETECT_MISMATCH_TAG \
   "+stl:" OPENTELEMETRY_STR(OPENTELEMETRY_STL_VERSION) \
   "+rtti:" OPENTELEMETRY_STR(OPENTELEMETRY_RTTI_ENABLED) \
   "+std_span:" OPENTELEMETRY_STR(OPENTELEMETRY_OPTION_USE_STD_SPAN) \
@@ -689,6 +693,7 @@ point.
   "+metric_bounds:" OPENTELEMETRY_STR(OPENTELEMETRY_HAVE_METRICS_BOUND_INSTRUMENTS_PREVIEW) \
 )
 
+#undef OPENTELEMETRY_DLL_DETECT_MISMATCH_TAG
 #undef OPENTELEMETRY_DLL_STRX
 #undef OPENTELEMETRY_DLL_STR
 #endif
