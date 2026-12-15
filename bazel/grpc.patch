@@ -24,24 +24,17 @@ index 3f662906d4..6aa32277f6 100644
  load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
  load("@rules_cc//cc:cc_library.bzl", "cc_library")
  load("@rules_cc//cc:cc_test.bzl", "cc_test")
-diff --git a/include/grpcpp/impl/sync.h b/include/grpcpp/impl/sync.h
---- a/include/grpcpp/impl/sync.h
-+++ b/include/grpcpp/impl/sync.h
-@@ -80,6 +80,8 @@ class ABSL_LOCKABLE Mutex {
- class ABSL_SCOPED_LOCKABLE MutexLock {
-  public:
-+  explicit MutexLock(Mutex& mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu)
-+      : MutexLock(&mu) {}
-   explicit MutexLock(Mutex* mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu) : mu_(mu) {
-     mu_->Lock();
-   }
-   ~MutexLock() ABSL_UNLOCK_FUNCTION() { mu_->Unlock(); }
-@@ -94,6 +96,8 @@ class ABSL_SCOPED_LOCKABLE MutexLock {
- class ABSL_SCOPED_LOCKABLE ReleasableMutexLock {
-  public:
-+  explicit ReleasableMutexLock(Mutex& mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu)
-+      : ReleasableMutexLock(&mu) {}
-   explicit ReleasableMutexLock(Mutex* mu) ABSL_EXCLUSIVE_LOCK_FUNCTION(mu)
-       : mu_(mu) {
-     mu_->Lock();
+diff --git a/src/core/util/sync.h b/src/core/util/sync.h
+--- a/src/core/util/sync.h
++++ b/src/core/util/sync.h
+@@ -71,7 +71,10 @@ class ABSL_LOCKABLE Mutex {
+   // lower-case interface to be consistent with absl::Mutex.
+   void lock() ABSL_EXCLUSIVE_LOCK_FUNCTION() { gpr_mu_lock(&mu_); }
+   void unlock() ABSL_UNLOCK_FUNCTION() { gpr_mu_unlock(&mu_); }
++  bool try_lock() ABSL_EXCLUSIVE_TRYLOCK_FUNCTION(true) {
++    return gpr_mu_trylock(&mu_) != 0;
++  }
+ 
+   bool TryLock() ABSL_EXCLUSIVE_TRYLOCK_FUNCTION(true) {
+     return gpr_mu_trylock(&mu_) != 0;
    }
