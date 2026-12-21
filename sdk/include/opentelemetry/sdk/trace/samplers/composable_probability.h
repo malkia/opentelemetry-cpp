@@ -28,9 +28,8 @@ class OPENTELEMETRY_EXPORT_TYPE ComposableProbabilitySampler : public Composable
 {
 public:
   /**
-   * @param ratio the sampling probability: either 0 (never sample) or a
-   * value in [2^-56, 1.0]. Other values (including NaN) log a warning and
-   * fall back to the default of 1.0.
+   * @param ratio the sampling probability, in [0, 1.0]. Other values
+   * (including NaN) log a warning and fall back to the default of 1.0.
    */
   explicit ComposableProbabilitySampler(double ratio);
 
