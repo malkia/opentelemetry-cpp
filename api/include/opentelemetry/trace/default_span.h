@@ -3,8 +3,11 @@
 
 #pragma once
 
+#include <utility>
+
 #include "opentelemetry/version.h"
 #include "opentelemetry/common/attribute_value.h"
+#include "opentelemetry/common/timestamp.h"
 #include "opentelemetry/nostd/string_view.h"
 #include "opentelemetry/trace/span.h"
 #include "opentelemetry/trace/span_context.h"
